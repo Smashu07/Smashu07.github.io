@@ -847,6 +847,370 @@
         padding: 2.2rem 1.4rem;
       }
     }
+
+    /* =====================================================================
+       AQILAH'S REDESIGN — QUIET EDITORIAL / SAGE GREEN
+       ===================================================================== */
+    :root {
+      --ivory: #f5f6f1;
+      --ivory-pure: #fbfcf8;
+      --blush: #d9d8ca;
+      --blush-soft: #e9eadf;
+      --sage: #aab8a4;
+      --sage-light: #e0e8dc;
+      --terracotta: #a27e68;
+      --terracotta-soft: #eee3da;
+      --evergreen: #657b68;
+      --evergreen-deep: #344b3b;
+      --ink-dark: #29362d;
+      --ink-muted: #68756b;
+    }
+
+    body {
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(ellipse at 8% 12%, rgba(170,184,164,.28), transparent 36%),
+        radial-gradient(ellipse at 92% 36%, rgba(217,216,202,.38), transparent 38%),
+        radial-gradient(ellipse at 12% 88%, rgba(162,126,104,.10), transparent 35%),
+        linear-gradient(rgba(101,123,104,.025) 1px, transparent 1px);
+      background-size: auto, auto, auto, 100% 34px;
+    }
+
+    .side-pillar {
+      width: 58px;
+      background: rgba(224,232,220,.24);
+      border-color: rgba(101,123,104,.16);
+    }
+    .side-pillar.right { border-left-color: rgba(101,123,104,.16); }
+    .pillar-medallion {
+      border-color: rgba(162,126,104,.65);
+      box-shadow: 0 8px 22px rgba(52,75,59,.08);
+    }
+    .pillar-line {
+      background: linear-gradient(to bottom, transparent, var(--sage), var(--terracotta), transparent);
+      opacity: .5;
+    }
+
+    .sticky-header-bar {
+      max-width: 1120px;
+      top: 12px;
+    }
+    .nav-ribbon {
+      background: rgba(251,252,248,.78);
+      border: 1px solid rgba(101,123,104,.25);
+      outline: none;
+      border-radius: 18px;
+      padding: .72rem 1.15rem;
+      box-shadow: 0 10px 34px rgba(52,75,59,.07);
+      backdrop-filter: blur(18px);
+    }
+    .nav-ribbon.scrolled {
+      background: rgba(251,252,248,.94);
+      padding: .52rem 1.15rem;
+      border-radius: 15px;
+      box-shadow: 0 12px 35px rgba(52,75,59,.12);
+    }
+    .nav-brand {
+      font-family: 'Lora', serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+    }
+    .nav-menu a {
+      font-family: 'Lora', serif;
+      font-size: .82rem;
+      font-weight: 500;
+      padding: .42rem .85rem;
+    }
+    .nav-menu a:hover, .nav-menu a.active-link {
+      background: var(--evergreen-deep);
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .scroll-progress-track {
+      width: 82%;
+      height: 2px;
+      margin-top: 7px;
+      background: rgba(101,123,104,.16);
+    }
+
+    .main-wrapper {
+      max-width: 1120px;
+      margin-top: 2.2rem;
+      padding: 0 1.6rem;
+    }
+
+    /* A quieter, asymmetric hero with a scroll-responsive transformation. */
+    .hero-manuscript {
+      --hero-morph: 0;
+      --hero-shift: 0px;
+      min-height: 390px;
+      padding: calc(3.4rem - (var(--hero-morph) * 1.45rem)) 4.2rem calc(1.5rem - (var(--hero-morph) * .55rem));
+      text-align: left;
+      border: 1px solid rgba(101,123,104,.3);
+      outline: none;
+      border-radius: calc(34px - (var(--hero-morph) * 15px));
+      background:
+        radial-gradient(circle at 78% 48%, rgba(170,184,164,.32), transparent 32%),
+        linear-gradient(118deg, #fbfcf8 0%, #f0f2e9 56%, #e2e9df 100%);
+      box-shadow: 0 24px 70px rgba(52,75,59,.09);
+      transform: scale(calc(1 - (var(--hero-morph) * .025))) translateY(var(--hero-shift));
+      transform-origin: top center;
+      transition: border-radius .18s linear, box-shadow .25s ease, background .3s ease;
+      margin-bottom: 3.2rem;
+    }
+    .hero-manuscript::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(101,123,104,.13);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .hero-manuscript .corner-svg { width: 64px; height: 64px; opacity: .36; }
+    .hero-editorial {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 2rem;
+      min-height: 275px;
+      position: relative;
+      z-index: 2;
+      transition: transform .25s ease;
+      transform: translateY(calc(var(--hero-morph) * -5px));
+    }
+    .hero-copy { position: relative; z-index: 3; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--evergreen);
+      font: 600 .66rem 'Lora', serif;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(162,126,104,.12);
+    }
+    .hero-manuscript .script-sub {
+      font-size: 2rem;
+      margin-bottom: -.1rem;
+      color: var(--terracotta);
+    }
+    .hero-manuscript h1 {
+      font: 500 clamp(2.5rem, calc(6vw - (var(--hero-morph) * 1.1rem)), 5.2rem)/.98 'Cormorant Garamond', serif;
+      letter-spacing: -.045em;
+      color: var(--evergreen-deep);
+      text-shadow: none;
+      margin: .15rem 0 1rem;
+      max-width: 650px;
+    }
+    .hero-manuscript h1 em {
+      font-weight: 500;
+      color: var(--evergreen);
+    }
+    .hero-tagline {
+      font: 400 1rem/1.8 'Lora', serif;
+      font-style: normal;
+      color: var(--ink-muted);
+      max-width: 440px;
+      margin: 0 0 1.35rem;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      color: #7c897d;
+      font: 600 .61rem 'Lora', serif;
+      letter-spacing: .16em;
+    }
+    .meta-divider { width: 28px; height: 1px; background: var(--terracotta); }
+    .hero-art {
+      height: calc(255px - (var(--hero-morph) * 92px));
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: var(--evergreen);
+      transition: height .18s linear, transform .35s ease, opacity .25s ease;
+      opacity: calc(1 - (var(--hero-morph) * .32));
+    }
+    .art-orbit {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(101,123,104,.28);
+      border-radius: 50%;
+      transform: rotate(-28deg) scale(calc(1 - (var(--hero-morph) * .12)));
+    }
+    .orbit-two {
+      width: 168px;
+      height: 238px;
+      border-color: rgba(162,126,104,.4);
+      transform: rotate(48deg) scale(calc(1 - (var(--hero-morph) * .1)));
+    }
+    .art-monogram {
+      width: 138px;
+      height: 138px;
+      display: grid;
+      place-items: center;
+      border-radius: 48% 52% 55% 45%;
+      background: linear-gradient(145deg, #f9faf5, #dce6d9);
+      border: 1px solid rgba(101,123,104,.35);
+      box-shadow: 0 18px 45px rgba(52,75,59,.13), inset 0 0 0 7px rgba(255,255,255,.45);
+      font: italic 4.4rem/.8 'Cormorant Garamond', serif;
+      letter-spacing: -.12em;
+      color: var(--evergreen-deep);
+      transform: rotate(-8deg);
+      z-index: 1;
+    }
+    .art-monogram span { color: var(--terracotta); }
+    .art-leaf {
+      position: absolute;
+      z-index: 2;
+      color: var(--terracotta);
+      font-size: 2.3rem;
+    }
+    .leaf-one { top: 20px; right: 25px; }
+    .leaf-two { bottom: 20px; left: 28px; font-size: 2.7rem; }
+    .art-caption {
+      position: absolute;
+      right: -5px;
+      bottom: 12px;
+      color: var(--evergreen);
+      font: 600 .55rem/1.6 'Lora', serif;
+      letter-spacing: .2em;
+      text-align: right;
+    }
+    .hero-bottomline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid rgba(101,123,104,.2);
+      padding-top: 1rem;
+      color: #7b897d;
+      font: 600 .57rem 'Lora', serif;
+      letter-spacing: .15em;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-scroll-cue { color: var(--terracotta); }
+    .hero-scroll-cue b { font-size: .9rem; margin-left: .35rem; }
+
+    .scroll-section {
+      background: rgba(251,252,248,.84);
+      border: 1px solid rgba(101,123,104,.24);
+      border-radius: 24px;
+      padding: 3rem 3rem;
+      box-shadow: 0 18px 48px rgba(52,75,59,.055);
+      backdrop-filter: blur(8px);
+      transform: translateY(42px) scale(.985);
+      transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), border-radius .5s ease;
+    }
+    .scroll-section.is-visible {
+      transform: translateY(0) scale(1);
+      border-radius: 28px;
+    }
+    .scroll-section::before {
+      inset: 9px;
+      border-color: rgba(101,123,104,.16);
+      border-radius: 18px;
+    }
+    .chapter-label {
+      font: 600 .65rem 'Lora', serif;
+      letter-spacing: .2em;
+      color: var(--terracotta);
+    }
+    .chapter-head h2 {
+      font: 500 clamp(2.1rem, 4vw, 3rem)/1.1 'Cormorant Garamond', serif;
+      letter-spacing: -.025em;
+    }
+    .filigree-divider { opacity: .7; }
+    .gallery-profile-layout { grid-template-columns: 220px 1fr; gap: 3rem; }
+    .gallery-portrait-box {
+      border: 1px solid var(--evergreen);
+      outline: 1px solid rgba(162,126,104,.55);
+      outline-offset: 5px;
+      border-radius: 4px;
+      transform: rotate(-2deg);
+    }
+    .portrait-inner { border-radius: 2px; }
+    .terracotta-seal {
+      border: 2px solid var(--ivory-pure);
+      box-shadow: 0 8px 20px rgba(52,75,59,.2);
+    }
+    .drop-cap:first-letter { color: var(--terracotta); }
+    .e-pill { font-size: .75rem; letter-spacing: .015em; }
+    .archival-envelope {
+      background: rgba(251,252,248,.8);
+      border: 1px solid rgba(101,123,104,.2);
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(52,75,59,.045);
+    }
+    .archival-envelope::before { opacity: .4; }
+    .archival-envelope.active {
+      background: linear-gradient(145deg, #718675, #405846);
+      border-color: #a27e68;
+    }
+    .archival-envelope h3, .card-details h3, .book-page h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+    .framed-work-card {
+      border: 1px solid rgba(101,123,104,.32);
+      outline: none;
+      border-radius: 16px;
+      background: var(--ivory-pure);
+      box-shadow: 0 10px 28px rgba(52,75,59,.055);
+      transform: translateY(20px);
+    }
+    .scroll-section.is-visible .framed-work-card { transform: translateY(0); }
+    .card-canvas { background: linear-gradient(135deg, #e9eadf, #dce6d9, #eee3da); }
+    .card-details { padding: 1.45rem; }
+    .inspect-btn {
+      border-radius: 7px;
+      font-family: 'Lora', serif;
+      font-size: .78rem;
+      letter-spacing: .02em;
+    }
+    .book-page {
+      border-radius: 15px;
+      border-color: rgba(101,123,104,.22);
+      box-shadow: 0 8px 24px rgba(52,75,59,.04);
+    }
+    footer { color: #778378; }
+
+    @media (max-width: 780px) {
+      .main-wrapper { padding: 0 1rem; margin-top: 1.2rem; }
+      .hero-manuscript { padding: 2.5rem 1.6rem 1.3rem; min-height: 0; }
+      .hero-editorial { grid-template-columns: 1fr; gap: .5rem; min-height: 0; }
+      .hero-manuscript h1 { font-size: clamp(2.7rem, 12vw, 4.2rem); }
+      .hero-art { height: 180px; margin-top: .2rem; }
+      .art-orbit { width: 165px; height: 165px; }
+      .orbit-two { width: 130px; height: 180px; }
+      .art-monogram { width: 108px; height: 108px; font-size: 3.6rem; }
+      .hero-bottomline { font-size: .48rem; letter-spacing: .09em; }
+      .scroll-section { padding: 2.2rem 1.4rem; }
+      .gallery-profile-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-portrait-box { max-width: 230px; margin: 0 auto; width: 100%; }
+      .nav-ribbon { justify-content: center; border-radius: 15px; }
+      .nav-brand { width: 100%; justify-content: center; }
+      .nav-menu { justify-content: center; }
+      .nav-menu a { padding: .32rem .55rem; font-size: .72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -914,20 +1278,30 @@
         <path d="M24 24 Q44 16 48 34 Q30 40 24 24 Z" fill="currentColor" opacity="0.65"/>
       </svg>
 
-      <div class="crest-pill">❦ SCST1133 • Data Engineering Ecosystem ❦</div>
-      <div class="script-sub">The Curated E-Portfolio of</div>
-      <h1>AQILAH NAJIHAH</h1>
-      <p class="hero-tagline">An earthy archival chronicle of data ecosystems, design thinking artifacts, and industry discourse.</p>
-
-      <div class="filigree-divider">❧ ❖ ❧</div>
-
-      <!-- Hiasan Swatch Warna Rujukan -->
-      <div class="palette-ornament-bar" title="Earthy Sage & Terracotta Palette">
-        <span class="swatch-dot" style="background:#F4F3F1"></span>
-        <span class="swatch-dot" style="background:#D8CEBF"></span>
-        <span class="swatch-dot" style="background:#A1A79E"></span>
-        <span class="swatch-dot" style="background:#9B765D"></span>
-        <span class="swatch-dot" style="background:#667567"></span>
+      <div class="hero-editorial">
+        <div class="hero-copy">
+          <span class="hero-kicker"><span class="kicker-dot"></span> SCST1133 &nbsp;·&nbsp; DATA ENGINEERING ECOSYSTEM</span>
+          <div class="script-sub">A little collection of</div>
+          <h1>Aqilah <em>Najihah.</em></h1>
+          <p class="hero-tagline">Ideas, learning moments and digital work — thoughtfully gathered along the way.</p>
+          <div class="hero-meta">
+            <span>STUDENT PORTFOLIO</span>
+            <span class="meta-divider"></span>
+            <span>2026 / 2027</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-leaf leaf-one">✳</div>
+          <div class="art-leaf leaf-two">❧</div>
+          <div class="art-monogram">a<span>n</span></div>
+          <div class="art-caption">GROW<br>WITH INTENTION</div>
+        </div>
+      </div>
+      <div class="hero-bottomline">
+        <span>AN ONGOING ARCHIVE OF MY LEARNING JOURNEY</span>
+        <span class="hero-scroll-cue">SCROLL TO EXPLORE <b>↓</b></span>
       </div>
     </header>
 
@@ -1155,6 +1529,9 @@
           navLinks.forEach(link => {
             link.classList.toggle('active-link', link.getAttribute('href') === '#' + id);
           });
+        } else {
+          // Reveal effects reverse naturally when scrolling back up.
+          entry.target.classList.remove('is-visible');
         }
       });
     }, { threshold: 0.16 });
@@ -1175,6 +1552,13 @@
         stickyNav.classList.remove('scrolled');
       }
 
+      // Hero morph: expands at the top, then becomes a compact editorial panel.
+      // Because this is calculated from scrollY, the animation reverses on scroll-up.
+      const hero = document.getElementById('heroBanner');
+      const morph = Math.min(Math.max(scrollY / 520, 0), 1);
+      hero.style.setProperty('--hero-morph', morph.toFixed(3));
+      hero.style.setProperty('--hero-shift', `${morph * 22}px`);
+
       // Putaran lembut pada pingat tiang hiasan kiri & kanan masa scroll
       const deg = scrollY * 0.15;
       document.getElementById('leftMedallionTop').style.transform = `rotate(${deg}deg)`;
@@ -1184,6 +1568,9 @@
     });
 
     updateCounts();
+    // Restore the correct scroll-linked design state if the page opens mid-scroll.
+    const initialHeroMorph = Math.min(Math.max(window.scrollY / 520, 0), 1);
+    document.getElementById('heroBanner').style.setProperty('--hero-morph', initialHeroMorph.toFixed(3));
   </script>
 
 </body>
