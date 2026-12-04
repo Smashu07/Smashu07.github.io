@@ -1,44 +1,1025 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQILAH NAJIHAH | SCST1133 E-Portfolio</title>
+
+  <!-- Google Fonts: Fraunces (Modern Editorial Serif) & Plus Jakarta Sans (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN for crisp, minimalist icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration for Sage Green & Warm Wood Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FCFBF8',
+              100: '#F9F8F4',
+              200: '#F1EFE7',
+              300: '#E5E0D3',
+            },
+            sage: {
+              50: '#F3F6F4',
+              100: '#E3EBE6',
+              200: '#C6D7CD',
+              300: '#9FB9AA',
+              400: '#789A86',
+              500: '#5D7F6B', // Primary Sage
+              600: '#496655', // Deep Sage
+              700: '#3B5244',
+              800: '#2E3F35',
+              900: '#232E28',
+            },
+            wood: {
+              100: '#F5EDE4',
+              200: '#E8D5C1',
+              300: '#D4A373', // Warm Oak
+              400: '#B88456',
+              500: '#9C6B43', // Rich Walnut/Oak
+              600: '#7D5332',
+            },
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(46, 63, 53, 0.08)',
+            folder: '0 14px 28px -8px rgba(73, 102, 85, 0.14)',
+            wood: '0 10px 25px -8px rgba(156, 107, 67, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Subtle Grain & Aesthetics */
+    body {
+      background-color: #F9F8F4;
+      color: #232E28;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(#C6D7CD 0.65px, transparent 0.65px);
+      background-size: 24px 24px;
+    }
+
+    /* Realistic Modern Digital Folder Styling */
+    .folder-card {
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folder-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .folder-tab {
+      position: relative;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 22px;
+    }
+
+    .folder-tab::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: -14px;
+      width: 16px;
+      height: 16px;
+      background: transparent;
+      border-bottom-left-radius: 12px;
+      box-shadow: -6px 6px 0 0 var(--tab-color, #E3EBE6);
+    }
+
+    /* Active Folder Glow & Border */
+    .folder-active {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px -10px rgba(73, 102, 85, 0.22);
+    }
+
+    /* Smooth Card Entrance Animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F8F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9FB9AA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5D7F6B;
+    }
+  </style>
 </head>
-<body>
-  <header>
-    <h1>AQILAH NAJIHAH</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION HEADER                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream-100/85 backdrop-blur-md border-b border-sage-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 gap-3">
+        <!-- Brand / Name -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-600 text-cream-50 flex items-center justify-center font-serif font-bold text-lg shadow-sm border border-wood-300/40">
+            AN
+          </div>
+          <div>
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-sage-900 leading-none">
+              AQILAH NAJIHAH
+            </h1>
+            <p class="text-xs font-medium text-wood-600 mt-1 flex items-center gap-1.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-sage-500"></span>
+              SCST1133 Data Engineering Ecosystem
+            </p>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex items-center gap-1 sm:gap-2 bg-cream-200/80 p-1.5 rounded-2xl border border-sage-200/60 self-start sm:self-auto">
+          <a
+            href="#about"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-sage-800 hover:bg-white hover:text-sage-600 hover:shadow-xs transition-all"
+          >
+            About
+          </a>
+          <a
+            href="#work"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-sage-800 hover:bg-white hover:text-sage-600 hover:shadow-xs transition-all"
+          >
+            Selected Work
+          </a>
+          <a
+            href="#reflection"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-sage-800 hover:bg-white hover:text-sage-600 hover:shadow-xs transition-all"
+          >
+            Reflection
+          </a>
+        </nav>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: PROFESSIONAL PROFILE (#about)                            -->
+    <!-- =================================================================== -->
+    <section id="about" class="scroll-mt-28">
+      <div class="bg-cream-50 rounded-3xl p-6 sm:p-10 lg:p-12 border border-sage-200/80 shadow-soft relative overflow-hidden">
+        <!-- Decorative Sage & Wood Abstract Accents -->
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-sage-100/70 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-wood-100/80 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Profile Photo / Avatar Frame (Warm Oak Border) -->
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="relative group">
+              <!-- Wooden Frame Effect -->
+              <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl p-2 bg-gradient-to-br from-wood-300 via-wood-400 to-wood-500 shadow-wood rotate-1 group-hover:rotate-0 transition-transform duration-300">
+                <div class="w-full h-full rounded-2xl overflow-hidden bg-sage-100 flex items-center justify-center relative">
+                  <!-- EDIT HERE: Gantikan src di bawah dengan gambar profil kamu (contoh: "images/profile.jpg") -->
+                  <img
+                    src="images/profile-photo.jpg"
+                    alt="Aqilah Najihah Portrait"
+                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/E3EBE6/496655?text=Aqilah+Najihah';"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <!-- Floating Status Pill -->
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-sage-700 text-cream-50 text-xs font-semibold px-4 py-1.5 rounded-full shadow-md whitespace-nowrap flex items-center gap-1.5 border border-sage-500">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                Data Engineering Track
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Introduction & Details -->
+          <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wood-100 text-wood-600 text-xs font-bold tracking-wider uppercase border border-wood-200">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Professional Profile
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-sage-900 leading-tight">
+              Hi, I'm <span class="text-sage-600 underline decoration-wood-300 decoration-4 underline-offset-4">Aqilah Najihah</span>.
+            </h2>
+
+            <!-- EDIT HERE: Tulis pengenalan diri profesional kamu di perenggan ini -->
+            <p class="text-sage-800/90 text-base sm:text-lg leading-relaxed">
+              Write a short professional introduction here. Describe your passion for data engineering, how you approach building scalable data ecosystems, and your academic journey in <strong>SCST1133 Data Engineering Ecosystem</strong>.
+            </p>
+
+            <!-- Quick Course Focus / Skills Pills -->
+            <div class="pt-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-wood-500 mb-3">
+                Core Focus & Tools Explored
+              </p>
+              <!-- EDIT HERE: Tambah atau ubah kemahiran/tools yang kamu belajar -->
+              <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+                <span class="px-3.5 py-1.5 rounded-xl bg-sage-100 text-sage-800 text-xs font-semibold border border-sage-200">
+                  Data Pipelines & ETL
+                </span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-sage-100 text-sage-800 text-xs font-semibold border border-sage-200">
+                  UI/UX & Figma Prototyping
+                </span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-sage-100 text-sage-800 text-xs font-semibold border border-sage-200">
+                  Database Architecture
+                </span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-wood-100 text-wood-600 text-xs font-semibold border border-wood-200">
+                  Industry Insights
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
+    <!-- =================================================================== -->
+    <!-- SECTION 2: INTERACTIVE FOLDER VAULT & SELECTED WORK (#work)         -->
+    <!-- =================================================================== -->
+    <section id="work" class="scroll-mt-28 space-y-8">
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-wood-500 mb-2">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            Interactive Course Archive
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900">
+            Selected Work & Events
+          </h2>
+        </div>
+        <p class="text-sm text-sage-700 max-w-md">
+          Click on any folder below to explore my coursework, assignments, and industry talks attended throughout SCST1133.
+        </p>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- CLICKABLE DIGITAL FOLDERS (Sage Green & Warm Wood Theme)          -->
+      <!-- ================================================================= -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2" id="folder-container">
+
+        <!-- FOLDER 1: ALL ITEMS -->
+        <button
+          type="button"
+          onclick="filterPortfolio('all', this)"
+          class="folder-card folder-active text-left group focus:outline-none"
+          data-category="all"
+        >
+          <!-- Folder Top Tab -->
+          <div class="w-28 h-3.5 bg-sage-600 folder-tab" style="--tab-color: #496655;"></div>
+          <!-- Folder Body -->
+          <div class="bg-sage-600 text-cream-50 p-5 rounded-b-2xl rounded-tr-2xl border border-sage-500 shadow-folder transition-colors">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-cream-50/15 flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5 text-cream-50"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-50/20 text-cream-50 count-badge" data-count="all">
+                4 Items
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-bold leading-snug">All Archive</h3>
+            <p class="text-xs text-sage-100 mt-1">Complete course portfolio</p>
+          </div>
+        </button>
+
+        <!-- FOLDER 2: ASSIGNMENTS & PROJECTS -->
+        <button
+          type="button"
+          onclick="filterPortfolio('assignment', this)"
+          class="folder-card text-left group focus:outline-none"
+          data-category="assignment"
+        >
+          <div class="w-28 h-3.5 bg-sage-200 group-hover:bg-sage-300 folder-tab transition-colors" style="--tab-color: #C6D7CD;"></div>
+          <div class="bg-cream-50 group-hover:bg-sage-50/80 text-sage-900 p-5 rounded-b-2xl rounded-tr-2xl border-2 border-sage-200 group-hover:border-sage-400 shadow-soft transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 count-badge" data-count="assignment">
+                2 Items
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-bold leading-snug">Assignments</h3>
+            <p class="text-xs text-sage-600 mt-1">Projects, Figma & deliverables</p>
+          </div>
+        </button>
+
+        <!-- FOLDER 3: INDUSTRY TALKS & EVENTS (Warm Wood Accent Folder) -->
+        <button
+          type="button"
+          onclick="filterPortfolio('event', this)"
+          class="folder-card text-left group focus:outline-none"
+          data-category="event"
+        >
+          <div class="w-28 h-3.5 bg-wood-200 group-hover:bg-wood-300 folder-tab transition-colors" style="--tab-color: #E8D5C1;"></div>
+          <div class="bg-cream-50 group-hover:bg-wood-100/40 text-sage-900 p-5 rounded-b-2xl rounded-tr-2xl border-2 border-wood-200 group-hover:border-wood-400 shadow-soft transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-wood-100 text-wood-600 flex items-center justify-center">
+                <i data-lucide="mic-vocal" class="w-5 h-5"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-wood-100 text-wood-600 count-badge" data-count="event">
+                1 Item
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-bold leading-snug">Industry Talks</h3>
+            <p class="text-xs text-wood-600 mt-1">Seminars, workshops & events</p>
+          </div>
+        </button>
+
+        <!-- FOLDER 4: LABS & CASE STUDIES -->
+        <button
+          type="button"
+          onclick="filterPortfolio('lab', this)"
+          class="folder-card text-left group focus:outline-none"
+          data-category="lab"
+        >
+          <div class="w-28 h-3.5 bg-cream-300 group-hover:bg-sage-200 folder-tab transition-colors" style="--tab-color: #E5E0D3;"></div>
+          <div class="bg-cream-50 group-hover:bg-cream-200/50 text-sage-900 p-5 rounded-b-2xl rounded-tr-2xl border-2 border-cream-300 group-hover:border-sage-300 shadow-soft transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-cream-200 text-sage-800 flex items-center justify-center">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-200 text-sage-800 count-badge" data-count="lab">
+                1 Item
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-bold leading-snug">Labs & Notes</h3>
+            <p class="text-xs text-sage-600 mt-1">Hands-on technical exercises</p>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- Active Folder Status Bar -->
+      <div class="flex items-center justify-between bg-cream-50 px-5 py-3 rounded-2xl border border-sage-200/80">
+        <div class="flex items-center gap-2 text-sm font-medium text-sage-800">
+          <i data-lucide="folder-open" class="w-4 h-4 text-wood-500"></i>
+          <span>Currently viewing: <strong id="active-folder-label" class="text-sage-900">All Archive</strong></span>
+        </div>
+        <span class="text-xs text-sage-500 hidden sm:inline">Click any card to view full details</span>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- PORTFOLIO ITEMS GRID (Cards inside the folders)                   -->
+      <!-- ================================================================= -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+        <!-- =============================================================== -->
+        <!-- ITEM 1: DESIGN THINKING AND FIGMA (Dari Template Cikgu Kamu)    -->
+        <!-- =============================================================== -->
+        <article
+          class="portfolio-item animate-fade-up bg-cream-50 rounded-3xl overflow-hidden border border-sage-200/90 shadow-soft hover:shadow-folder hover:border-sage-400 transition-all duration-300 flex flex-col justify-between group"
+          data-category="assignment"
+        >
+          <div>
+            <!-- Image Container -->
+            <div class="relative h-56 sm:h-64 bg-sage-100 overflow-hidden border-b border-sage-200/70">
+              <!-- EDIT HERE: Gantikan src dengan path screenshot Figma kamu ("images/project-screenshot.png") -->
+              <img
+                src="images/project-screenshot.png"
+                alt="Screenshot of my Figma prototype"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x500/E3EBE6/496655?text=Design+Thinking+%26+Figma+Prototype';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <!-- Category Tag -->
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-sage-700/90 text-cream-50 backdrop-blur-xs shadow-xs">
+                Assignment 01
+              </span>
+              <!-- Date Tag -->
+              <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-cream-50/90 text-sage-800 backdrop-blur-xs">
+                Week 3 • 2026
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 sm:p-7 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-wood-500">
+                <span>UI/UX Prototyping</span>
+                <span>•</span>
+                <span>Figma</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-sage-900 group-hover:text-sage-600 transition-colors">
+                Design Thinking and Figma
+              </h3>
+              <!-- EDIT HERE: Ringkasan tugasan Figma kamu -->
+              <p class="text-sm text-sage-700 leading-relaxed line-clamp-3">
+                Explain the artifact and your contribution. Describe how you applied Design Thinking stages (Empathize, Define, Ideate, Prototype, Test) to design a data-driven solution in Figma.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer Button -->
+          <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center justify-between border-t border-sage-100">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800">Figma</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-wood-100 text-wood-600">Design Thinking</span>
+            </div>
+            <button
+              type="button"
+              onclick="openModal(this)"
+              data-title="Design Thinking and Figma"
+              data-category="Assignment 01 • UI/UX Prototyping"
+              data-date="Semester 1, 2026"
+              data-image="images/project-screenshot.png"
+              data-fallback="https://placehold.co/900x520/E3EBE6/496655?text=Design+Thinking+%26+Figma+Prototype"
+              data-description="Explain the artifact and your contribution in full detail here. You can elaborate on the user problem you identified, your wireframing process in Figma, key features of your prototype, and feedback received during testing."
+              data-role="UI/UX Designer & Researcher"
+              data-tools="Figma, FigJam, Design Thinking Framework"
+              data-link="#"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-sage-700 hover:text-wood-600 transition-colors"
+            >
+              View Artifact
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- ITEM 2: INDUSTRY TALK / EVENT (Folder: Industry Talks)          -->
+        <!-- =============================================================== -->
+        <article
+          class="portfolio-item animate-fade-up bg-cream-50 rounded-3xl overflow-hidden border border-wood-200/90 shadow-soft hover:shadow-wood hover:border-wood-400 transition-all duration-300 flex flex-col justify-between group"
+          data-category="event"
+        >
+          <div>
+            <div class="relative h-56 sm:h-64 bg-wood-100 overflow-hidden border-b border-wood-200/70">
+              <!-- EDIT HERE: Gantikan src dengan gambar event/talk yang kamu hadir -->
+              <img
+                src="images/industry-talk.png"
+                alt="Industry Talk Session"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x500/F5EDE4/7D5332?text=Industry+Talk+%26+Data+Ecosystem+Seminar';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-wood-500/95 text-cream-50 backdrop-blur-xs shadow-xs">
+                Industry Talk
+              </span>
+              <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-cream-50/90 text-wood-600 backdrop-blur-xs">
+                Event • 2026
+              </span>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-sage-600">
+                <span>Guest Lecture & Networking</span>
+                <span>•</span>
+                <span>Industry Sharing</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-sage-900 group-hover:text-wood-600 transition-colors">
+                Modern Data Engineering in Industry
+              </h3>
+              <!-- EDIT HERE: Ringkasan talk / seminar yang kamu pergi -->
+              <p class="text-sm text-sage-700 leading-relaxed line-clamp-3">
+                Summarize the industry talk or event you attended. Highlight key insights shared by industry practitioners regarding real-world data pipelines, cloud data warehouses, and career readiness.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center justify-between border-t border-wood-100">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-wood-100 text-wood-600">Industry Talk</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800">Key Takeaways</span>
+            </div>
+            <button
+              type="button"
+              onclick="openModal(this)"
+              data-title="Modern Data Engineering in Industry"
+              data-category="Industry Talk & Event"
+              data-date="Semester 1, 2026"
+              data-image="images/industry-talk.png"
+              data-fallback="https://placehold.co/900x520/F5EDE4/7D5332?text=Industry+Talk+%26+Data+Ecosystem+Seminar"
+              data-description="Write your detailed summary of the industry talk here. Mention the speaker's name, organization, main topics discussed (e.g., ETL vs ELT, Big Data challenges), and how this session expanded your understanding of the SCST1133 course."
+              data-role="Student Participant"
+              data-tools="Cloud Architecture, Data Governance, Industry Trends"
+              data-link="#"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-wood-600 hover:text-sage-700 transition-colors"
+            >
+              Read Summary
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- ITEM 3: ASSIGNMENT 02 (Folder: Assignments)                     -->
+        <!-- =============================================================== -->
+        <article
+          class="portfolio-item animate-fade-up bg-cream-50 rounded-3xl overflow-hidden border border-sage-200/90 shadow-soft hover:shadow-folder hover:border-sage-400 transition-all duration-300 flex flex-col justify-between group"
+          data-category="assignment"
+        >
+          <div>
+            <div class="relative h-56 sm:h-64 bg-sage-100 overflow-hidden border-b border-sage-200/70">
+              <!-- EDIT HERE: Gantikan src dengan gambar tugasan kedua kamu -->
+              <img
+                src="images/data-architecture.png"
+                alt="Data Ecosystem Architecture Diagram"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x500/E3EBE6/3B5244?text=Data+Pipeline+%26+Ecosystem+Design';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-sage-700/90 text-cream-50 backdrop-blur-xs shadow-xs">
+                Assignment 02
+              </span>
+              <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-cream-50/90 text-sage-800 backdrop-blur-xs">
+                Week 8 • 2026
+              </span>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-wood-500">
+                <span>System Architecture</span>
+                <span>•</span>
+                <span>Data Ecosystem</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-sage-900 group-hover:text-sage-600 transition-colors">
+                End-to-End Data Ecosystem Blueprint
+              </h3>
+              <!-- EDIT HERE: Ringkasan tugasan kedua kamu -->
+              <p class="text-sm text-sage-700 leading-relaxed line-clamp-3">
+                Describe your second project or group assignment here. Explain how data flows from ingestion sources through storage, processing, and analytics layers.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center justify-between border-t border-sage-100">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800">Architecture</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-wood-100 text-wood-600">Data Flow</span>
+            </div>
+            <button
+              type="button"
+              onclick="openModal(this)"
+              data-title="End-to-End Data Ecosystem Blueprint"
+              data-category="Assignment 02 • System Architecture"
+              data-date="Semester 1, 2026"
+              data-image="images/data-architecture.png"
+              data-fallback="https://placehold.co/900x520/E3EBE6/3B5244?text=Data+Pipeline+%26+Ecosystem+Design"
+              data-description="Provide a comprehensive explanation of your data ecosystem blueprint. Detail the ingestion mechanisms, batch vs stream processing choices, storage formats, and your specific role in the team."
+              data-role="Data Architect & Presenter"
+              data-tools="Draw.io, SQL, Cloud Storage Concepts"
+              data-link="#"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-sage-700 hover:text-wood-600 transition-colors"
+            >
+              View Artifact
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- ITEM 4: LAB / HANDS-ON CASE STUDY (Folder: Labs & Notes)        -->
+        <!-- =============================================================== -->
+        <article
+          class="portfolio-item animate-fade-up bg-cream-50 rounded-3xl overflow-hidden border border-cream-300 shadow-soft hover:shadow-folder hover:border-sage-400 transition-all duration-300 flex flex-col justify-between group"
+          data-category="lab"
+        >
+          <div>
+            <div class="relative h-56 sm:h-64 bg-cream-200 overflow-hidden border-b border-cream-300">
+              <!-- EDIT HERE: Gantikan src dengan gambar lab exercise kamu -->
+              <img
+                src="images/lab-exercise.png"
+                alt="ETL Lab Exercise"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x500/F1EFE7/2E3F35?text=ETL+Workflow+%26+Data+Cleaning+Lab';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-sage-800/90 text-cream-50 backdrop-blur-xs shadow-xs">
+                Lab Exercise
+              </span>
+              <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-cream-50/90 text-sage-800 backdrop-blur-xs">
+                Lab • 2026
+              </span>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-wood-500">
+                <span>Hands-On Practical</span>
+                <span>•</span>
+                <span>Data Wrangling</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-sage-900 group-hover:text-sage-600 transition-colors">
+                ETL Pipeline & Data Cleaning Lab
+              </h3>
+              <!-- EDIT HERE: Ringkasan lab / kajian kes kamu -->
+              <p class="text-sm text-sage-700 leading-relaxed line-clamp-3">
+                Document your hands-on lab activities, such as extracting raw datasets, transforming inconsistent formats, and loading clean structured data for analysis.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-7 pb-6 pt-2 flex items-center justify-between border-t border-cream-200">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-cream-200 text-sage-800">ETL Lab</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800">Data Quality</span>
+            </div>
+            <button
+              type="button"
+              onclick="openModal(this)"
+              data-title="ETL Pipeline & Data Cleaning Lab"
+              data-category="Hands-On Lab & Notes"
+              data-date="Semester 1, 2026"
+              data-image="images/lab-exercise.png"
+              data-fallback="https://placehold.co/900x520/F1EFE7/2E3F35?text=ETL+Workflow+%26+Data+Cleaning+Lab"
+              data-description="Detail the steps taken during this practical lab session. Include the challenges faced with messy raw data, transformation rules applied, and final validation outputs."
+              data-role="Individual Lab Work"
+              data-tools="Python / SQL / Spreadsheet Modeling"
+              data-link="#"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-sage-800 hover:text-wood-600 transition-colors"
+            >
+              Inspect Lab
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+      </div>
     </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
+    <!-- =================================================================== -->
+    <!-- SECTION 3: COURSE REFLECTION (#reflection)                          -->
+    <!-- =================================================================== -->
+    <section id="reflection" class="scroll-mt-28">
+      <div class="bg-cream-50 rounded-3xl border border-wood-200/90 shadow-soft overflow-hidden">
+        <!-- Decorative Top Wood & Sage Bar -->
+        <div class="h-2.5 w-full bg-gradient-to-r from-sage-600 via-sage-400 to-wood-400"></div>
+
+        <div class="p-6 sm:p-10 lg:p-12 space-y-8">
+          <!-- Header -->
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-wood-500 mb-2">
+              <i data-lucide="book-open-check" class="w-4 h-4"></i>
+              Synthesis & Growth
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900">
+              Course Reflection
+            </h2>
+            <p class="text-sm sm:text-base text-sage-700 mt-2">
+              Reflections on my learning journey, key takeaways, and areas for future growth in SCST1133 Data Engineering Ecosystem.
+            </p>
+          </div>
+
+          <!-- 3-Column Reflection Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Card 1: What I Learned -->
+            <div class="bg-sage-50/80 rounded-2xl p-6 border border-sage-200/80 space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-sage-600 text-cream-50 flex items-center justify-center shadow-xs">
+                <i data-lucide="lightbulb" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-sage-900">What I Learned</h3>
+              <!-- EDIT HERE: Tulis apa yang kamu belajar sepanjang subjek ini -->
+              <p class="text-sm text-sage-800/90 leading-relaxed">
+                Explain what you learned throughout SCST1133. Reflect on how individual components—from user-centered design in Figma to data ingestion and storage—connect to form a cohesive data engineering ecosystem.
+              </p>
+            </div>
+
+            <!-- Card 2: Challenges & Insights -->
+            <div class="bg-wood-100/50 rounded-2xl p-6 border border-wood-200/80 space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-wood-500 text-cream-50 flex items-center justify-center shadow-xs">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-sage-900">Key Challenges</h3>
+              <!-- EDIT HERE: Tulis cabaran yang kamu hadapi & cara kamu atasinya -->
+              <p class="text-sm text-sage-800/90 leading-relaxed">
+                Share the technical or collaborative challenges you encountered during assignments and industry sessions, and how problem-solving helped you overcome them.
+              </p>
+            </div>
+
+            <!-- Card 3: What I Would Improve -->
+            <div class="bg-cream-100 rounded-2xl p-6 border border-sage-200/80 space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-sage-800 text-cream-50 flex items-center justify-center shadow-xs">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-sage-900">Future Improvements</h3>
+              <!-- EDIT HERE: Tulis apa yang kamu ingin tambah baik pada masa depan -->
+              <p class="text-sm text-sage-800/90 leading-relaxed">
+                Explain what you would improve in your future projects—such as automating ETL workflows, deepening your SQL/Python skills, or exploring cloud-native data tools.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
     </section>
+
   </main>
 
-  <footer><p>© 2026 AQILAH NAJIHAH</p></footer>
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-sage-200/80 bg-cream-50/90 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-serif font-bold text-sage-900 text-sm">
+          © 2026 AQILAH NAJIHAH
+        </p>
+        <p class="text-xs text-sage-600 mt-0.5">
+          SCST1133 Data Engineering Ecosystem • E-Portfolio
+        </p>
+      </div>
+
+      <a
+        href="#"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-bold transition-colors"
+      >
+        <span>Back to Top</span>
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ARTIFACT DETAIL MODAL (Pop-up bila klik item)             -->
+  <!-- ===================================================================== -->
+  <div
+    id="artifact-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-sage-900/60 backdrop-blur-xs transition-opacity"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-cream-50 w-full max-w-3xl rounded-3xl overflow-hidden border border-sage-200 shadow-2xl animate-fade-up max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Top Bar -->
+      <div class="px-6 py-4 bg-cream-100 border-b border-sage-200/80 flex items-center justify-between">
+        <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-wood-600">
+          Category
+        </span>
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="w-9 h-9 rounded-xl bg-cream-200 hover:bg-sage-200 text-sage-800 flex items-center justify-center transition-colors"
+          aria-label="Close modal"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
+        <!-- Screenshot Preview -->
+        <div class="rounded-2xl overflow-hidden border border-sage-200 bg-sage-100 aspect-video">
+          <img
+            id="modal-image"
+            src=""
+            alt="Artifact Preview"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Title & Date -->
+        <div>
+          <p id="modal-date" class="text-xs font-semibold text-sage-500 mb-1">Date</p>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">
+            Artifact Title
+          </h3>
+        </div>
+
+        <!-- Metadata Pills (Role & Tools) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-sage-50 p-4 rounded-2xl border border-sage-200/70">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-wood-500">My Role / Contribution</p>
+            <p id="modal-role" class="text-sm font-semibold text-sage-900 mt-0.5">Role</p>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-wood-500">Tools & Concepts</p>
+            <p id="modal-tools" class="text-sm font-semibold text-sage-900 mt-0.5">Tools</p>
+          </div>
+        </div>
+
+        <!-- Detailed Description -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-sage-500">Overview & Contribution</h4>
+          <p id="modal-description" class="text-sm sm:text-base text-sage-800 leading-relaxed">
+            Detailed description goes here.
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-cream-100 border-t border-sage-200/80 flex items-center justify-between">
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="px-4 py-2 rounded-xl text-xs font-bold text-sage-700 hover:bg-cream-200 transition-colors"
+        >
+          Close Window
+        </button>
+        <!-- EDIT HERE: Link luar seperti Figma / Google Drive / Slides jika ada -->
+        <a
+          id="modal-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-cream-50 text-xs font-bold shadow-xs transition-colors"
+        >
+          <span>Open External Link</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT FOR INTERACTIVE FOLDERS & MODAL                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Update dynamic item counts on each folder badge automatically
+    function updateFolderCounts() {
+      const items = document.querySelectorAll('.portfolio-item');
+      const counts = {
+        all: items.length,
+        assignment: 0,
+        event: 0,
+        lab: 0,
+      };
+
+      items.forEach((item) => {
+        const cat = item.getAttribute('data-category');
+        if (counts[cat] !== undefined) {
+          counts[cat]++;
+        }
+      });
+
+      document.querySelectorAll('.count-badge').forEach((badge) => {
+        const type = badge.getAttribute('data-count');
+        const num = counts[type] || 0;
+        badge.textContent = `${num} ${num === 1 ? 'Item' : 'Items'}`;
+      });
+    }
+
+    // Filter Portfolio Items when clicking a Folder
+    function filterPortfolio(category, clickedFolder) {
+      const folders = document.querySelectorAll('.folder-card');
+      const items = document.querySelectorAll('.portfolio-item');
+      const labelMap = {
+        all: 'All Archive',
+        assignment: 'Assignments & Projects',
+        event: 'Industry Talks & Events',
+        lab: 'Labs & Notes',
+      };
+
+      // Update active folder visual styling
+      folders.forEach((folder) => {
+        folder.classList.remove('folder-active');
+        const tab = folder.querySelector('.folder-tab');
+        const body = folder.querySelector('div:nth-child(2)');
+        const isCurrent = folder === clickedFolder;
+
+        if (isCurrent) {
+          folder.classList.add('folder-active');
+          tab.style.backgroundColor = '#496655';
+          tab.style.setProperty('--tab-color', '#496655');
+          body.className =
+            'bg-sage-600 text-cream-50 p-5 rounded-b-2xl rounded-tr-2xl border border-sage-500 shadow-folder transition-all';
+          // Adjust inner text & icon colors for active sage folder
+          const subtitle = body.querySelector('p');
+          if (subtitle) subtitle.className = 'text-xs text-sage-100 mt-1';
+        } else {
+          // Reset non-active folders to clean cream/wood/sage theme
+          const folderCat = folder.getAttribute('data-category');
+          if (folderCat === 'event') {
+            tab.style.backgroundColor = '#E8D5C1';
+            tab.style.setProperty('--tab-color', '#E8D5C1');
+            body.className =
+              'bg-cream-50 group-hover:bg-wood-100/40 text-sage-900 p-5 rounded-b-2xl rounded-tr-2xl border-2 border-wood-200 group-hover:border-wood-400 shadow-soft transition-all';
+            const subtitle = body.querySelector('p');
+            if (subtitle) subtitle.className = 'text-xs text-wood-600 mt-1';
+          } else if (folderCat === 'lab') {
+            tab.style.backgroundColor = '#E5E0D3';
+            tab.style.setProperty('--tab-color', '#E5E0D3');
+            body.className =
+              'bg-cream-50 group-hover:bg-cream-200/50 text-sage-900 p-5 rounded-b-2xl rounded-tr-2xl border-2 border-cream-300 group-hover:border-sage-300 shadow-soft transition-all';
+            const subtitle = body.querySelector('p');
+            if (subtitle) subtitle.className = 'text-xs text-sage-600 mt-1';
+          } else {
+            tab.style.backgroundColor = '#C6D7CD';
+            tab.style.setProperty('--tab-color', '#C6D7CD');
+            body.className =
+              'bg-cream-50 group-hover:bg-sage-50/80 text-sage-900 p-5 rounded-b-2xl rounded-tr-2xl border-2 border-sage-200 group-hover:border-sage-400 shadow-soft transition-all';
+            const subtitle = body.querySelector('p');
+            if (subtitle) subtitle.className = 'text-xs text-sage-600 mt-1';
+          }
+        }
+      });
+
+      // Update status label
+      document.getElementById('active-folder-label').textContent =
+        labelMap[category] || 'All Archive';
+
+      // Filter cards with smooth re-animation
+      items.forEach((item) => {
+        const itemCat = item.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          item.classList.remove('hidden');
+          item.classList.remove('animate-fade-up');
+          void item.offsetWidth; // Trigger reflow for smooth animation replay
+          item.classList.add('animate-fade-up');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // Open Artifact Detail Modal
+    function openModal(button) {
+      const modal = document.getElementById('artifact-modal');
+      const title = button.getAttribute('data-title');
+      const category = button.getAttribute('data-category');
+      const date = button.getAttribute('data-date');
+      const image = button.getAttribute('data-image');
+      const fallback = button.getAttribute('data-fallback');
+      const description = button.getAttribute('data-description');
+      const role = button.getAttribute('data-role');
+      const tools = button.getAttribute('data-tools');
+      const link = button.getAttribute('data-link');
+
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-category').textContent = category;
+      document.getElementById('modal-date').textContent = date;
+      document.getElementById('modal-description').textContent = description;
+      document.getElementById('modal-role').textContent = role;
+      document.getElementById('modal-tools').textContent = tools;
+
+      const modalImg = document.getElementById('modal-image');
+      modalImg.src = image;
+      modalImg.onerror = function () {
+        this.onerror = null;
+        this.src = fallback;
+      };
+
+      const modalLink = document.getElementById('modal-link');
+      if (link && link !== '#') {
+        modalLink.href = link;
+        modalLink.classList.remove('hidden');
+      } else {
+        modalLink.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close Modal
+    function closeModal() {
+      const modal = document.getElementById('artifact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal when clicking outside backdrop or pressing Escape
+    document.getElementById('artifact-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Run count check on load
+    window.addEventListener('DOMContentLoaded', updateFolderCounts);
+  </script>
 </body>
 </html>
